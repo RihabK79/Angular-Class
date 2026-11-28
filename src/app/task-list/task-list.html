@@ -1,9 +1,10 @@
+<!-- <h3>ajout</h3><input [value] = "new()" (input)="new.set($event.target.value)" (keyup.enter) = "addTask(taskInput.value)"/> -->
 
-@if(tasks.length === 0) {
+@if(tasks().length === 0) {
     <p class="empty">Aucune tâche disponible.</p>
 }@else{
     <ul>
-        @for(task of tasks; track task.id) {
+        @for(task of tasks(); track task.id) {
             <li>{{ task.dueDate | date:'dd/MM/yyyy' }}</li>
             <li [style.color]="task.title | titleColorPipe">{{ task.title | uppercase }}</li>
         }

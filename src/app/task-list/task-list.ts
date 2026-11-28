@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { UpperCasePipe, LowerCasePipe, DatePipe } from '@angular/common';
 import { TitleColorPipePipe } from '../Pipe/title-color-pipe-pipe';
+
 
 @Component({
   selector: 'app-task-list',
@@ -10,17 +11,30 @@ import { TitleColorPipePipe } from '../Pipe/title-color-pipe-pipe';
 })
 export class TaskList {
   //tasks:{ id: number; title: string; description: string; dueDate?: string }[] = [];
-  tasks: Task[] = [
-    {
-      id: 1,
-      title: 'Task 1',
-      description: 'Description for Task 1',
-      completed: false,
-      priority: 'medium',
-      dueDate: '2026-11-14'
-    }
-  ];
+  // tasks: Task[] = [
+  //   {
+  //     id: 1,
+  //     title: 'Task 1',
+  //     description: 'Description for Task 1',
+  //     completed: false,
+  //     priority: 'medium',
+  //     dueDate: '2026-11-14'
+  //   }
+  // ];4
+
+  tasks = signal<Task[]>([]);
+  count = computed(() => this.tasks().length);
+
+  add(task: Task){
+    this.tasks.update(items => [...items, task]);
+  }
+  clear(){
+    this.tasks.set([]);
+  }
 }
+
+
+
 export interface Task {
   id: number;
   title: string;

@@ -4,10 +4,11 @@ import { HomePage } from './home-page/home-page';
 import { AboutPage } from './about-page/about-page';
 import { Header } from './header/header';
 import { TaskList } from './task-list/task-list';
+import { Catalogue } from './catalogue/catalogue';
 
 @Component({
   selector: 'app-root',
-  imports: [HomePage, AboutPage, Header, TaskList],
+  imports: [HomePage, AboutPage, Header, TaskList, Catalogue],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

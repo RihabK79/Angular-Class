@@ -1,0 +1,9 @@
+<header>
+  <h1>Catalogue</h1>
+</header>
+
+<section>
+    @for(p of produits(); track p.id){
+        <app-produit-card [produit]="p" (ajouter)="ajouter($event)"/>
+    }
+</section>
