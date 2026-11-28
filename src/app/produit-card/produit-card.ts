@@ -15,4 +15,9 @@ export interface Produit {
 export class ProduitCard {
   produit = input.required<Produit>();
   ajouter = output<Produit>();
+  markDone() {
+    this.ajouter.emit(this.produit());
+  }
 }
+
+
